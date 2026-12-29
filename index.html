@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- connect-src 'none': o navegador bloqueia qualquer envio de dados. É o que sustenta a promessa da página. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Relatório de tráfego para clientes</title>
+<meta name="description" content="Suba o export do Gerenciador de Anúncios, escolha as campanhas e baixe o relatório do cliente em PDF ou em slides.">
+<link rel="icon" href="vendor/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><a class="marca" href="./" aria-label="Jean Felipe, início"><img id="logotipo" alt="Jean Felipe" width="142" height="30"></a><button id="recomecar" class="btn contorno" hidden>Trocar arquivo</button></header>
+
+<main id="lp">
+  <section class="abertura">
+    <div>
+      <h1>Gere o relatório semanal ou mensal dos seus clientes em alguns cliques<span class="pt">.</span></h1>
+      <p class="linha">Suba o arquivo que você já exporta da BM, escolha as campanhas e baixe em PDF ou em slides, com a sua logo e as suas cores.</p>
+      <label id="solta" class="solta">
+        <input id="arquivo" type="file" accept=".csv,.xlsx,.xls">
+        <strong class="btn ouro">Escolher o arquivo da BM</strong>
+        <span>ou arraste para cá, em CSV ou Excel</span>
+      </label>
+      <p id="erro" class="erro" role="alert" hidden></p>
+      <p class="nota">O arquivo é lido no seu navegador e não é enviado para lugar nenhum.</p>
+      <button id="exemplo" class="texto">Ver com dados de exemplo</button>
+    </div>
+    <div class="amostra">
+      <div id="provar" class="provar" role="group" aria-label="Ver o exemplo com outras cores">
+        <button aria-pressed="true" style="--a:#D4AF37;--b:#2A2722">Padrão</button>
+        <button aria-pressed="false" data-c="#0B3D91,#FF7A1A" data-n="Agência Farol" style="--a:#0B3D91;--b:#FF7A1A">Agência Farol</button>
+        <button aria-pressed="false" data-c="#5B1A6E,#FF5C8A" data-n="Estúdio Ametista" style="--a:#5B1A6E;--b:#FF5C8A">Estúdio Ametista</button>
+        <button aria-pressed="false" data-c="#C8F169,#0E5A43" data-n="Limão Mídia" style="--a:#C8F169;--b:#0E5A43">Limão Mídia</button>
+      </div>
+      <div class="janela" aria-hidden="true"><div id="mini" class="folha"></div></div>
+    </div>
+  </section>
+  <section class="como">
+    <h2>Como exportar do Gerenciador de Anúncios</h2>
+    <ol>
+      <li><b>Abra a aba Anúncios</b> e escolha a semana ou o mês do relatório.</li>
+      <li><b>Em Colunas, inclua</b> nome da campanha, valor usado, impressões, cliques no link, visualizações da página de destino e resultados.</li>
+      <li><b>Em Detalhamento, escolha Dia</b> se quiser o gráfico de evolução.</li>
+      <li><b>Exporte</b> em CSV ou Excel e suba o arquivo aqui.</li>
+    </ol>
+  </section>
+  <footer class="pe"><p>IA que acerta começa em dado <span class="conferido">correto.</span></p><p>Marcas e números do exemplo são fictícios.</p></footer>
+</main>
+
+<main id="montar" hidden>
+  <aside class="painel">
+    <section><h2>Arquivo</h2><p id="resumo-arquivo"></p><ul id="avisos" class="avisos"></ul></section>
+    <section>
+      <h2>Sua marca</h2>
+      <div id="ver-logo" class="ver"></div>
+      <div class="linha-botoes">
+        <label class="btn escuro">Escolher minha logo<input id="minha-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        <button id="tirar-logo" class="texto" hidden>Tirar</button>
+      </div>
+      <h3>Escolher minhas cores</h3>
+      <div class="cores">
+        <label><input id="cor-p" type="color"><span>Principal</span></label>
+        <label><input id="cor-d" type="color"><span>Destaque</span></label>
+      </div>
+      <div class="linha-botoes"><button id="cores-logo" class="btn claro" hidden>Usar as cores da logo</button><button id="cores-padrao" class="texto" hidden>Voltar ao padrão</button></div>
+      <p id="erro-marca" class="erro" role="alert" hidden></p>
+      <small>Vale para o PDF e para os slides e fica guardado neste navegador.</small>
+    </section>
+    <section>
+      <div class="cab"><h2 id="titulo-lista">Campanhas</h2><button id="todas" class="texto"></button></div>
+      <input id="busca" type="search" aria-label="Buscar pelo nome">
+      <div id="campanhas" class="campanhas"></div>
+    </section>
+    <section><h2>Funil</h2><div id="funis"></div>
+      <div id="leads" hidden><h3>O que conta como lead</h3><div id="fontes" class="fontes"></div><small>Se um anúncio aparece em mais de uma coluna, vale a maior, para não contar o mesmo lead duas vezes.</small></div></section>
+    <section>
+      <h2>Metas do funil</h2>
+      <div class="metas">
+        <label>CTR (%)<input id="m-ctr" type="number" min="0" step="any" value="1"></label>
+        <label>Conexão (%)<input id="m-conexao" type="number" min="0" step="any" value="50"></label>
+        <label>Página (%)<input id="m-pagina" type="number" min="0" step="any" value="5"></label>
+      </div>
+      <small>Deixe em branco para tirar a meta do relatório.</small>
+    </section>
+    <section>
+      <h2>Relatório</h2>
+      <label class="campo">Nome do cliente<input id="cliente" maxlength="60"></label>
+      <div id="ver-cliente" class="ver" hidden></div>
+      <div class="linha-botoes">
+        <label class="btn claro">Escolher a logo do cliente<input id="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        <button id="tirar-cliente" class="texto" hidden>Tirar</button>
+      </div>
+      <p id="erro-cliente" class="erro" role="alert" hidden></p>
+      <label class="campo">Comentário para o cliente<textarea id="comentario" rows="4" maxlength="900" placeholder="O que aconteceu e qual é o próximo passo"></textarea></label>
+    </section>
+    <div class="acao"><div class="botoes"><button id="pdf" class="btn escuro">Salvar em PDF</button><button id="pptx" class="btn claro">Salvar em slides</button></div><p id="erro-slides" class="erro" role="alert" hidden></p><small>No PDF, escolha “Salvar como PDF” na janela que abrir. Os slides saem em .pptx, editáveis.</small></div>
+  </aside>
+  <div class="mesa"><article id="folha" class="folha" aria-label="Prévia do relatório"></article></div>
+</main>
+<script src="tema.js"></script>
+<script src="leitor.js"></script>
+<script src="exemplo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
