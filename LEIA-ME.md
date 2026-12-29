@@ -2,7 +2,8 @@
 
 Produto do Jean para gestor de tráfego: sobe o export da BM, escolhe campanhas e funil, salva o relatório do cliente em PDF ou em slides (.pptx editável).
 
-- Abrir: duplo clique em `index.html` (`index.html#exemplo` já abre com dados fictícios).
+- No ar: https://jeanfelipecr-ds.github.io/relatorio-trafego/ (GitHub Pages; push na `main` publica)
+- Abrir no computador: duplo clique em `index.html` (`index.html#exemplo` já abre com dados fictícios).
 - Testar o leitor e o tema: `node --test testes/*.test.js`
 - `leitor.js` entende o arquivo; `app.js` é a tela e o relatório; `tema.js` cuida da marca (logo, cores e contraste); `slides.js` gera o .pptx; `exemplo.js` é um export fictício.
 
